@@ -4,50 +4,45 @@
 
 # Landgrab
 
-**You live on a floating island. The only way to grow is to rip pieces off everyone else's.**
+You live on a floating island, and the only way to grow is to pull pieces off the other islands.
 
-A real-time strategy game for the browser, where land is the only money there is.
+It's a real-time strategy game that runs in the browser, for 1 to 4 players.
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-b6e05a?style=for-the-badge&labelColor=0b222c)](LICENSE)
 ![WebGPU](https://img.shields.io/badge/graphics-WebGPU-ff9d3f?style=for-the-badge&labelColor=0b222c)
 ![1 to 4 players](https://img.shields.io/badge/players-1_to_4-6fb0ff?style=for-the-badge&labelColor=0b222c)
 ![One HTML file](https://img.shields.io/badge/the_game-one_HTML_file-ffd24a?style=for-the-badge&labelColor=0b222c)
 
-[Play](#play) · [How it works](#how-to-win) · [Play with friends](#play-with-friends) · [Under the hood](#under-the-hood)
-
 </div>
 
-## Hook it. Tear it. Keep it or burn it.
+## The idea
 
-Fire a harpoon into a rival's island and hold on while the rock strains, cracks and tears free. Then choose:
+Most strategy games give you gold or wood to collect. Here you take other people's land.
 
-- **Keep it** and your island grows, with more room to build and more ground between them and your core.
-- **Burn it** for fuel, and spend that on something nastier.
-
-Your own land never burns. If you want fuel, somebody has to lose their garden.
+You shoot a harpoon at a rival island and pull until a piece tears off. Then you have to choose. If you keep it, your island gets bigger and your core is better protected. If you burn it, you get fuel to build with. You can't burn your own land, so for fuel you need loose rocks or someone else's land. Rival land gives more.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/tear.jpg" alt="Ropes between four floating islands by day"><br><b>Day.</b> The first ropes go out.</td>
-    <td width="50%"><img src="docs/sunset.jpg" alt="Three upgrade cards at sunset"><br><b>Sunset.</b> Stop stealing and your island starts to crumble.</td>
+    <td width="50%"><img src="docs/tear.jpg" alt="Ropes between four floating islands by day"><br>Day, the first ropes go out</td>
+    <td width="50%"><img src="docs/sunset.jpg" alt="Three upgrade cards at sunset"><br>Sunset, if you stop stealing your island starts to crumble</td>
   </tr>
   <tr>
-    <td><img src="docs/night.jpg" alt="Islands fighting at night among clouds"><br><b>Night.</b> Cores are open. Nobody is safe.</td>
-    <td><img src="docs/core.jpg" alt="A core exploding in a ring of light"><br><b>Lights out.</b> One core fewer.</td>
+    <td><img src="docs/night.jpg" alt="Islands fighting at night among clouds"><br>Night, with a core under attack</td>
+    <td><img src="docs/core.jpg" alt="A core exploding in a ring of light"><br>A core that just broke</td>
   </tr>
 </table>
 
-After nine minutes the storm arrives and eats what's left, edge first. The last core standing wins.
+After nine minutes a storm starts and the outer land breaks away. The last core standing wins.
 
 ## Play
 
-You need a recent **Chrome or Edge** with WebGPU. Safari hasn't been tested yet.
+You need a recent Chrome or Edge, because the game uses WebGPU. I haven't tested it in Safari yet.
 
-**Just you against three rivals:** choose **Code → Download ZIP** above, unzip it, and double-click `app/landgrab.html`. The whole game is in that one file, with nothing to install.
+To play alone against three computer rivals, click Code and then Download ZIP, unzip it and double-click `app/landgrab.html`. You don't have to install anything.
 
 ### Play with friends
 
-One person hosts, using [Node.js](https://nodejs.org) 20 or newer on macOS or Linux:
+One person runs the server, the others only need a browser. For the server you need [Node.js](https://nodejs.org) 20 or newer on macOS or Linux.
 
 ```sh
 git clone https://github.com/KevinvdBurg/landgrab.git
@@ -56,31 +51,31 @@ npm install
 npm start
 ```
 
-1. Open `http://localhost:8080`, choose **Play with friends**, then **Open a room**.
-2. Friends on the same wifi open the `https://` address shown in the terminal and type your four-letter code.
-3. Their browser warns about the certificate once, because your computer made it. Choose **Advanced**, then **Proceed**.
+1. Open `http://localhost:8080`, click "Play with friends" and then "Open a room".
+2. Friends on the same wifi open the `https://` address from the terminal and fill in the room code.
+3. Their browser gives a certificate warning, because the certificate is made on your own computer. Click "Advanced" and then "Proceed".
 
-Two to four people can play. The computer takes any empty seats, and steps in when someone drops out until they return.
+You can play with 2 to 4 people. The computer plays the empty seats. If someone loses connection the computer takes over until they are back.
 
-## How to win
+## How it works
 
-| | What it does |
+| Build | What it does |
 |---|---|
-| **Harpoon** | Hooks land and pulls until it tears off |
-| **Cutter** | Flies out and cuts ropes |
-| **Crew** | Ride your ropes, hack land loose and attack open cores |
-| **Cannon** | Cracks land so it tears sooner |
+| Harpoon | Hooks land and pulls until it tears off |
+| Cutter | Flies out and cuts ropes |
+| Crew | Walk over your ropes, hack land loose and attack open cores |
+| Cannon | Damages land, so it tears off sooner |
 
-**A few things worth knowing**
+Some rules that are good to know:
 
-- A core can only be hurt once the land beside it is gone. A core with no land left falls too.
-- Hook your own land while a rival pulls it and you're in a **tug of war**. One of the two ropes will snap.
-- Big islands tear more easily, and robbing the biggest pays extra.
-- Each island hides a **gold** piece worth double, a **fort** that shrugs off damage and a **powder** piece. Burn stolen powder and see who gets it.
-- All the fuel you earn also levels up your core, and each level lets you pick an upgrade.
+- You can only damage a core when the land next to it is gone. A core without any land also falls.
+- If a rival pulls your land, you can hook it yourself and pull back. One of the two ropes will snap.
+- Big islands tear more easily, and stealing from the biggest island gives extra fuel.
+- Every island has three special pieces. Gold gives double fuel, a fort takes half the damage, and powder damages the biggest rival when you burn it.
+- The fuel you earn also levels up your core. With every level you pick an upgrade.
 
 <details>
-<summary><b>Controls</b></summary>
+<summary>Controls</summary>
 
 | Key | Action |
 |---|---|
@@ -97,12 +92,11 @@ Two to four people can play. The computer takes any empty seats, and steps in wh
 
 </details>
 
-## Under the hood
+## How it's built
 
-- **Everything is made by code.** The islands, clouds, sounds and music come from code, not from downloaded models or recordings.
-- **The music follows the fight.** It speeds up and adds layers as the match gets dangerous.
-- **Rules and spectacle stay apart.** Particles and falling rubble never change who wins.
-- **Everyone plays the exact same match.** The server only passes on orders. Each browser works out the match itself and they compare notes, so a player who drifts out of step is put right.
+The islands, clouds, sounds and music are all made in code, there are no downloaded models or recordings. The music gets faster and louder when the match gets more dangerous.
+
+For multiplayer the server only puts the orders in the right sequence and sends them to everyone. Every browser then calculates the same match. They also compare results, so if one browser is out of sync it gets corrected. Particles and falling rocks are only visual and never change the outcome.
 
 ```mermaid
 flowchart LR
@@ -114,27 +108,27 @@ flowchart LR
   R2 --> V2[Graphics, sound, music]
 ```
 
-Built with [three.js](https://threejs.org) on WebGPU, [Rapier](https://rapier.rs) for rubble, [ws](https://github.com/websockets/ws) for multiplayer and [esbuild](https://esbuild.github.io) to pack it.
+It uses [three.js](https://threejs.org) for the graphics, [Rapier](https://rapier.rs) for the falling rocks, [ws](https://github.com/websockets/ws) for multiplayer and [esbuild](https://esbuild.github.io) for the build.
 
-| Folder | What's inside |
+| Folder | What is in it |
 |---|---|
 | `app/` | The game, its server and its tests |
 | `app/src/engine/` | Islands, sky, clouds, particles and physics |
-| `prototype/src/` | The rules and computer rivals, which the game still uses |
+| `prototype/src/` | The rules and the computer rivals, the game still uses these |
 | `prototype/` | The first playable version, with simpler graphics |
 
-### Change something
+### Working on it
 
-On macOS or Linux, from `app/`:
+Run this in `app/`, on macOS or Linux:
 
 ```sh
 npm install
-npm run build      # packs everything into landgrab.html
+npm run build      # creates landgrab.html
 npm start
 ```
 
-`npm run gate` runs the full test set. It needs Google Chrome and was made on a Mac, so other systems may need changes in `app/test/chrome.mjs`. For a quick check of the rules alone, run `npm run gate:rules` from `prototype/`.
+`npm run gate` runs all the tests. It needs Google Chrome and I only ran it on a Mac, so on another system you may have to change `app/test/chrome.mjs`. If you only want to test the rules, run `npm install` and `npm run gate:rules` in `prototype/`.
 
 ## Licence
 
-[MIT](LICENSE). Take it, change it, build on it. The libraries and fonts inside keep [their own licences](THIRD_PARTY_LICENSES.md).
+[MIT](LICENSE), so you can use it for whatever you want. The libraries and fonts have [their own licences](THIRD_PARTY_LICENSES.md).
