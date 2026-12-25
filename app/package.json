@@ -1,0 +1,30 @@
+{
+  "name": "landgrab",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "play": "node server.mjs",
+    "art": "node build.mjs && node test/art.mjs && node build.mjs",
+    "gate:look": "node build.mjs && node test/look.mjs && node test/spikes.mjs",
+    "gate:game": "node test/faults.mjs && node test/game.mjs && node test/ui.mjs && node test/music.mjs",
+    "gate:net": "node test/same.mjs && node test/abuse.mjs && node test/net.mjs",
+    "gate": "npm run gate:look && npm run gate:game && npm run gate:net",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "0.188.0"
+  },
+  "dependencies": {
+    "@fontsource/bowlby-one": "^5.3.1",
+    "@fontsource/sofia-sans-semi-condensed": "^5.3.1",
+    "ws": "^8.23.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

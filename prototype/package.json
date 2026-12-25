@@ -1,0 +1,18 @@
+{
+  "name": "landgrab-prototype",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "gate:rules": "node --test test/rules.test.mjs",
+    "gate:balance": "node test/balance.mjs",
+    "gate:browser": "node build.mjs && node test/browser.mjs && node test/frame.mjs",
+    "gate": "npm run gate:rules && npm run gate:balance && npm run gate:browser"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}

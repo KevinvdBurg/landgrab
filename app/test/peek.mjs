@@ -1,0 +1,5 @@
+// Quick look while working: node test/peek.mjs "?show=tear" 4,8,12  -> captures/peek-*.jpg
+import { open, root } from './chrome.mjs'; const [q = '', at = '3', tag = 'peek'] = process.argv.slice(2), { b, page, errors } = await open(q);
+let last = 0; for (const t of at.split(',')) { // T0.3 means 0.3 s after the tear, B1 means 1 s after the burn
+  await page.waitForFunction(t => { const o = __game.view.show, k = t[0] === 'T' ? o?.tornAt : t[0] === 'B' ? o?.burnAt : 0; return k !== undefined && (o?.t ?? __game.view.clock) >= k + parseFloat(t.replace(/^[TB]/, '')); }, t, { timeout: 25000 }).catch(() => console.log('never reached ' + t)); await page.screenshot({ path: `${root}/captures/${tag}-${t}.jpg`, type: 'jpeg', quality: 82, scale: process.env.BIG ? 'device' : 'css' }); last = t; }
+console.log(await page.evaluate(() => ({ fps: __game.fps.toFixed(1), ready: __game.view.ready, failed: __game.view.failed, frames: __game.view.frames, info: __game.view.r.info.render.triangles, show: __game.view.show?.t, err: __game.view.show?.err }))); console.log([...new Set(errors)].slice(0, 6).join('\n---\n')); void last; await b.close();

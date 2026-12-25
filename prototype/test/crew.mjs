@@ -1,0 +1,4 @@
+// Close-up of crew at work, for looks only.
+import { open } from './chrome.mjs'; const { b, page } = await open('?seed=3'); await page.click('[data-l=easy]'); await page.waitForTimeout(2400);
+await page.evaluate(() => { const { s, view } = __game; s.players[0].fuel = 6; for (let i = 0; i < 3; i++) s.build(0, 'crew'); const c = [...s.chunks.values()].filter(c => c.isl > 0 && typeof s.canFire(0, c) !== 'string').sort((a, b) => s.dist0(a) - s.dist0(b))[0]; s.fire(0, c.id); const p = s.pos(c); view.want = { x: p.x, z: p.z, dist: 24 }; });
+await page.waitForFunction(() => __game.s.units.filter(u => u.p === 0 && u.act === 'hack').length >= 2, null, { timeout: 20000 }).catch(() => {}); await page.waitForTimeout(250); await page.screenshot({ path: 'captures/crew-close.png', scale: 'css' }); await b.close();

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+prototype/captures/
+app/captures/
+app/test/.game.gen.mjs
+app/.cert/
+app/test/.same.gen.js

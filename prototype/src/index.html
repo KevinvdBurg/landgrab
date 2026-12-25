@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landgrab prototype</title><style>/*CSS*/</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="clock"><div id="dial"><i id="sunmark"></i></div><b id="phase"></b><span id="time"></span><button id="pause" aria-label="Pause and controls"></button></div>
+  <div id="ranks"></div>
+  <div id="toast" role="status"></div>
+  <div id="warn"></div>
+  <section id="offer" hidden aria-label="Pick an upgrade"><i id="calm"><u></u></i><div id="picks"></div></section>
+  <div id="bar"><div id="fuel"><b>0</b><span>fuel</span></div><div id="mid"><button id="lvl" aria-label="Core level"><b></b><i><u></u></i><span></span></button><div id="cards"></div></div></div>
+  <button id="stance" hidden></button><div id="got"></div>
+  <div id="tags"></div><div id="hint" hidden><i></i><span></span><b></b></div><div id="tip"></div>
+</div>
+<main id="menu"><h1>Landgrab</h1><p>Your own land is worthless to you. Rip pieces off everyone else's island, then keep them to grow or burn them for fuel. A core falls when it breaks or runs out of land. Last core standing wins.</p>
+  <div id="levels"><button data-l="easy">Easy<small>Slow rivals, good for a first match</small></button><button data-l="normal">Normal<small>Rivals that punish mistakes</small></button><button data-l="hard">Hard<small>Rivals at full speed</small></button></div><small class="note">Prototype. About 7 minutes a match. Sound on. Press P for the controls.</small></main>
+<section id="end" hidden><h1></h1><p></p><dl></dl><button id="again">Play again</button></section>
+<div id="paused" hidden><h1>Paused</h1><div id="keys"><kbd>P</kbd><span>Resume</span><kbd>W A S D</kbd><span>Move</span><kbd>Scroll</kbd><span>Zoom</span><kbd>Space</kbd><span>Go home</span><kbd>1 2 3 4</kbd><span>Build</span><kbd>K B</kbd><span>Keep or burn</span><kbd>F</kbd><span>Hold your land</span><kbd>E</kbd><span>Upgrades</span><kbd>T</kbd><span>Crew raid or home</span><kbd>M</kbd><span>Sound</span><kbd>V</kbd><span>Camera shake</span><kbd>H</kbd><span>Show hints again</span></div></div>
+<script>/*JS*/</script></body></html>

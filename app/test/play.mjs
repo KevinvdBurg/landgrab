@@ -1,0 +1,4 @@
+// Pictures from inside a real match at chosen minutes: node test/play.mjs 5,150,300,560 [dist]
+import { open, root } from './chrome.mjs'; const [at = '5', dist = ''] = process.argv.slice(2), { b, page, errors } = await open('?seed=3'); await page.click('[data-l=easy]'); await page.waitForTimeout(2500); let last = 0;
+for (const t of at.split(',').map(Number)) { await page.evaluate(([n, d]) => { __game.skip(n); if (d) __game.view.want.dist = +d; }, [t - last - 3, dist]); await page.waitForTimeout(3000); last = t; await page.screenshot({ path: `${root}/captures/play-${t}.jpg`, type: 'jpeg', quality: 82, scale: 'css' }); }
+console.log(await page.evaluate(() => ({ t: __game.s.t, fps: __game.fps.toFixed(1), ratio: __game.view.ratio })), [...new Set(errors)].slice(0, 5).join('\n---\n')); await b.close();
